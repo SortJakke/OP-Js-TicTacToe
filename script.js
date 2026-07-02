@@ -19,17 +19,29 @@ const winLines = [
 ]
 
 for (let i = 0; i < 9; i++) {
-  const cell = document.createElement("div")
+  const cell = document.createElement("button")
   cell.classList.add("cell")
-  let isOccuped = false
+  let isOccupied = false
 
   cell.addEventListener("click", () => {
-    if (!isOccuped && !gameOver) {
+    if (!isOccupied && !gameOver) {
       cell.innerHTML = currentPlayer
       cell.classList.add(currentPlayer)
-      currentPlayer = currentPlayer == "x" ? "o" : "x"
-      currentPlayer == "x" ? oSelection.push(i) : xSelection.push(i)
-      isOccuped = true
+      switch (currentPlayer) {
+        case "x":
+          xSelection.push(i)
+          currentPlayer = "o"
+          break
+
+        case "o":
+          oSelection.push(i)
+          currentPlayer = "x"
+          break
+        default:
+          break
+      }
+      isOccupied = true
+      status.innerHTML = `Player ${currentPlayer.toLocaleUpperCase()}`
       winChecker()
     }
   })
@@ -38,7 +50,7 @@ for (let i = 0; i < 9; i++) {
 }
 
 function winChecker() {
-  winLines.forEach((line) => {
+  for (const line of winLines) {
     if (line.every((element, index) => xSelection.includes(element))) {
       status.innerHTML = "Player X Wins"
       gameOver = true
@@ -52,7 +64,7 @@ function winChecker() {
     if (xSelection.length == 5) {
       status.innerHTML = "Draw!"
     }
-  })
+  }
 }
 
 reset.addEventListener("click", () => {
