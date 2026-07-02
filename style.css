@@ -5,17 +5,19 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #1f2937;
   height: 100vh;
+  padding: 8px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-main{
+main {
   background-color: #f3f4f6;
-  width: 360px;
+  width: 100%;
+  max-width: 360px;
   padding: 32px 12px;
   border-radius: 24px;
   display: flex;
@@ -25,17 +27,18 @@ main{
   box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
 }
 
-.board{
+.board {
   width: 100%;
   margin-top: 24px;
   display: grid;
   justify-content: center;
-  grid-template-columns: repeat(3, 96px);
-  grid-auto-rows: 96px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 104px;
   gap: 8px;
 }
-.cell{
+.cell {
   background-color: #d1d5db;
+  border: none;
   border-radius: 12px;
   box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
   cursor: pointer;
@@ -43,18 +46,18 @@ main{
   font-size: 64px;
   font-weight: bold;
 }
-.cell:hover{
+.cell:hover {
   box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
 }
 
-.x{
+.x {
   color: #155dfb;
 }
-.o{
+.o {
   color: #dc2626;
 }
 
-#reset{
+#reset {
   background-color: #1f2937;
   color: #d1d5db;
   font-size: 1rem;
